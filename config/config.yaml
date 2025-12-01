@@ -1,0 +1,85 @@
+# AI-Powered Road Safety Risk Index System Configuration
+
+# Project Settings
+project:
+  name: "Road Safety Risk Index System"
+  version: "1.0.0"
+  location: "NH16_Sector12"  # Change as needed
+
+# Data Analysis Paths
+data_analysis:
+  kaggle_dataset_url: "https://www.kaggle.com/datasets/sumansharmadata/road-accidents-india-analysis-dataset"
+  dataset_path: "accident.csv"  # Updated to use your CSV file
+  output_path: "outputs/data_analysis"
+  
+# Computer Vision Models
+helmet_detection:
+  model_path: "cv_models/helmet_detection/weights/best.pt"
+  confidence_threshold: 0.5
+  classes:
+    - "helmet"
+    - "no_helmet"
+    - "rider"
+  image_size: 640
+
+speed_detection:
+  model_path: "cv_models/speed_detection/weights/yolov8n.pt"
+  tracker: "bytetrack"  # Options: bytetrack, botsort
+  confidence_threshold: 0.3
+  speed_threshold_kmh: 60  # Adjust based on location
+  fps: 30
+  pixel_to_meter_ratio: 0.15  # Increased calibration for better accuracy (was 0.05)
+  reference_distance_meters: 10
+  
+pothole_detection:
+  model_path: "cv_models/pothole_detection/weights/best.pt"
+  model_type: "yolov8-seg"  # Options: yolov8-seg, unet
+  confidence_threshold: 0.5
+  severity_thresholds:
+    small: 500  # pixels
+    medium: 2000
+    large: 5000
+  image_size: 640
+
+# Risk Index Weights
+risk_index:
+  alpha: 0.35  # Helmet risk weight
+  beta: 0.40   # Speed risk weight
+  gamma: 0.25  # Pothole risk weight
+  thresholds:
+    low: 0.3
+    medium: 0.6
+    high: 0.8
+
+# MQTT Configuration
+mqtt:
+  broker: "broker.hivemq.com"  # Free public broker (replace for production)
+  port: 1883
+  keepalive: 60
+  topics:
+    helmet: "road/safety/helmet/{location}"
+    overspeed: "road/safety/overspeed/{location}"
+    pothole: "road/maintenance/pothole/{location}"
+    rsri: "road/safety/rsri/{location}"
+  qos: 1
+
+# Dashboard Settings
+dashboard:
+  title: "Road Safety Risk Index Dashboard"
+  refresh_rate: 1  # seconds
+  max_log_entries: 100
+  host: "localhost"
+  port: 8501
+
+# Video Input
+video:
+  source: "road.mp4"  # Updated to use your video file (change to 0 for webcam)
+  output_path: "outputs/processed_videos"
+  save_processed: true
+  display_size: [1280, 720]
+
+# Logging
+logging:
+  level: "INFO"
+  file: "outputs/logs/system.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

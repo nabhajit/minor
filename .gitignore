@@ -1,0 +1,27 @@
+# Python virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Trained models (large files)
+*.pt
+*.pth
+*.onnx
+
+# Datasets (if large and not using Git LFS)
+datasets/
+data/
+
+# Output files and reports
+outputs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
